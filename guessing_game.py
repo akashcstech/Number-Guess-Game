@@ -1,0 +1,59 @@
+import random
+num = random.randint(0, 10)
+print(num)
+
+def number_game(target):
+   while True:
+        user_number = user_guess("Guess the number:")
+        status_message = check_number(target, user_number)
+        print(status_message)
+        if user_number == target:
+            break
+
+def check_number(target, user_num):
+   if user_num == target:
+      return f"Congragulation You Guessed It!! Number was {target}"
+   elif user_num < target:
+      return "The Target number is Higher !"
+   elif user_num > target:
+      return "The Target number is Lower !"
+
+def user_guess(prompt: str):
+   user_num = int(input(prompt))
+   return user_num
+   
+def number_target(level):
+    if level == "1":
+        target = random.randint(0,10)
+    elif level == "2":
+        target = random.randint(0,50)
+    elif level == "3":
+        target = random.randint(0,100)
+
+    return target
+
+def get_level(prompt: str): 
+    print("-----LEVELS-----")
+    print("1.Easy 0-10")
+    print("2.Medium 0-50")
+    print("3.Hard 0-100")
+    while True:
+      level = input(prompt)
+      if level in ("1", "2", "3"):
+        break
+      else:
+         print("Please Choose the Valid Level Input")
+    
+    return level
+        
+
+def main():
+    level =  get_level("Enter the level:")
+    target = number_target(level)
+    print("Target Number is:", target)
+    number_game(target)
+
+    
+
+if __name__ == "__main__":
+   main()
