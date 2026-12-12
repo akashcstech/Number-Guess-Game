@@ -1,7 +1,23 @@
 import random
 
+
+def game_decision():
+    while True:
+        decision = input("(P) Play or (E) Exit :")
+        if decision in ("P", "p"):
+            level =  get_level("Enter the level:")
+            target = number_target(level)
+            # Debug - Reveal Target Value
+            # print("Target Number is:", target)
+            game_start(target)
+            
+        elif decision in ("E", "e"):
+            return "Game Exited !"
+        else: 
+            print("Invalid - Please Choose Valid Input") 
+
 # Game-Logic repeated asking until guessed corretly
-def number_game(target):
+def game_start(target):
    while True:
         user_number = user_guess("Guess the number:")
         status_message = check_number(target, user_number)
@@ -20,8 +36,16 @@ def check_number(target, user_num):
 
 # Taking User Gussing Number
 def user_guess(prompt: str):
-   user_num = int(input(prompt))
-   return user_num
+    while True:
+        user_num = (input(prompt))
+        try:
+            user_num = int(user_num)
+            return user_num   
+        except ValueError:
+            print("Oops, that doesn't look like a whole number. Please try again!")   
+        
+
+    
 
 # Computer Choose the Random Gussing Number
 def number_target(level):
@@ -51,10 +75,8 @@ def get_level(prompt: str):
         
 
 def main():
-    level =  get_level("Enter the level:")
-    target = number_target(level)
-    print("Target Number is:", target)
-    number_game(target)
+    game_msg = game_decision()
+    print(game_msg)
 
     
 if __name__ == "__main__":
