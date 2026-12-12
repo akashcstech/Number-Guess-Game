@@ -1,7 +1,6 @@
 import random
-num = random.randint(0, 10)
-print(num)
 
+# Game-Logic repeated asking until guessed corretly
 def number_game(target):
    while True:
         user_number = user_guess("Guess the number:")
@@ -10,6 +9,7 @@ def number_game(target):
         if user_number == target:
             break
 
+# Validation of User-Input and the Gussing Number(Target)
 def check_number(target, user_num):
    if user_num == target:
       return f"Congragulation You Guessed It!! Number was {target}"
@@ -18,10 +18,12 @@ def check_number(target, user_num):
    elif user_num > target:
       return "The Target number is Lower !"
 
+# Taking User Gussing Number
 def user_guess(prompt: str):
    user_num = int(input(prompt))
    return user_num
-   
+
+# Computer Choose the Random Gussing Number
 def number_target(level):
     if level == "1":
         target = random.randint(0,10)
@@ -32,6 +34,7 @@ def number_target(level):
 
     return target
 
+# User Choose the Level btw Easy, Mid, Hard
 def get_level(prompt: str): 
     print("-----LEVELS-----")
     print("1.Easy 0-10")
@@ -54,6 +57,5 @@ def main():
     number_game(target)
 
     
-
 if __name__ == "__main__":
    main()
