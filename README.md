@@ -66,8 +66,3 @@ python guessing_game.py
 - Keeping game state (attempts) local to each round
 - Structuring a program with a `main()` function
 
-## Possible improvements
-
-- Track a best score across rounds
-- Add a "hot or cold" hint
-- Let the player choose a custom range
