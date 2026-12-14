@@ -3,13 +3,14 @@ import random
 
 def game_decision():
     while True:
+        print("")
         decision = input("(P) Play or (E) Exit :")
         if decision in ("P", "p"):
             level =  get_level("Enter the level:")
             target = number_target(level)
             # Debug - Reveal Target Value
             # print("Target Number is:", target)
-            game_start(target)
+            game_start(target, level)
             
         elif decision in ("E", "e"):
             return "Game Exited !"
@@ -17,20 +18,20 @@ def game_decision():
             print("Invalid - Please Choose Valid Input") 
 
 # Game-Logic repeated asking until guessed corretly
-def game_start(target):
+def game_start(target, level):
     count = 3
     while count > 0:
-        user_number = user_guess("Guess the number:")
+        user_number = user_guess("Guess the number:", level)
         count -= 1
-        status_message = check_number(target, user_number)
-        print(status_message)
+        if count > 0:
+            status_message = check_number(target, user_number)
+            print(status_message)
         if user_number == target:
             break
         elif count == 0:
             print(f"GAME OVER ! The Mystery Number was :{target}")
         else:
             print(f"Oops! you guessed Wrong, remaining {count}")
-            print("Debug:", count)
             
             
 # Validation of User-Input and the Gussing Number(Target)
@@ -43,12 +44,26 @@ def check_number(target, user_num):
       return "The Target number is Lower !"
 
 # Taking User Gussing Number
-def user_guess(prompt: str):
+def user_guess(prompt: str, level):
     while True:
         user_num = (input(prompt))
         try:
             user_num = int(user_num)
-            return user_num   
+            if level == "1":
+                if 0 <= user_num <= 10 :
+                    return user_num   
+                else:
+                    print("Out of range! Please guess between 0 and 10")
+            elif level == "2":
+                if 0 <= user_num <= 50:
+                    return user_num
+                else:
+                    print("Out of range! Please guess between 0 and 50")
+            elif level == "3":
+                if 0 <= user_num <= 100:
+                    return user_num
+                else:
+                    print("Out of range! Please guess between 0 and 100")                
         except ValueError:
             print("Oops, that doesn't look like a whole number. Please try again!")   
         
