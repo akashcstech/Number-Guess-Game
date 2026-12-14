@@ -18,13 +18,21 @@ def game_decision():
 
 # Game-Logic repeated asking until guessed corretly
 def game_start(target):
-   while True:
+    count = 3
+    while count > 0:
         user_number = user_guess("Guess the number:")
+        count -= 1
         status_message = check_number(target, user_number)
         print(status_message)
         if user_number == target:
             break
-
+        elif count == 0:
+            print(f"GAME OVER ! The Mystery Number was :{target}")
+        else:
+            print(f"Oops! you guessed Wrong, remaining {count}")
+            print("Debug:", count)
+            
+            
 # Validation of User-Input and the Gussing Number(Target)
 def check_number(target, user_num):
    if user_num == target:
